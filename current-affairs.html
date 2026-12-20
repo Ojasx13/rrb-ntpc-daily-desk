@@ -112,6 +112,46 @@ result.style.color="red";
 }
 }
 </script>
+<section id="daily-current-affairs" style="padding:20px;max-width:900px;margin:auto;">
+  <h2>📰 Daily Current Affairs | दैनिक करेंट अफेयर्स</h2>
 
+  <p><strong>Date:</strong> <span id="today-date"></span></p>
+
+  <div style="display:flex;gap:10px;flex-wrap:wrap;">
+    <button onclick="showLanguage('en')">English</button>
+    <button onclick="showLanguage('hi')">हिंदी</button>
+  </div>
+
+  <div id="english-content">
+    <h3>Today's Important News</h3>
+    <p>Daily national and international current affairs will be published here.</p>
+    <h3>RRB NTPC Important Facts</h3>
+    <p>Important facts for CBT-1 and CBT-2 preparation.</p>
+  </div>
+
+  <div id="hindi-content" style="display:none;">
+    <h3>आज की महत्वपूर्ण खबरें</h3>
+    <p>राष्ट्रीय और अंतरराष्ट्रीय करेंट अफेयर्स यहाँ प्रकाशित किए जाएंगे।</p>
+    <h3>RRB NTPC महत्वपूर्ण तथ्य</h3>
+    <p>CBT-1 और CBT-2 की तैयारी के लिए महत्वपूर्ण तथ्य।</p>
+  </div>
+</section>
+
+<script>
+function showLanguage(language) {
+  document.getElementById('english-content').style.display =
+    language === 'en' ? 'block' : 'none';
+
+  document.getElementById('hindi-content').style.display =
+    language === 'hi' ? 'block' : 'none';
+}
+
+document.getElementById('today-date').textContent =
+  new Date().toLocaleDateString('en-IN', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric'
+  });
+</script>
 </body>
 </html>
