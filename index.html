@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RRB NTPC Daily Desk</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#17233c}
+header{background:#102b52;color:white;padding:22px 16px;text-align:center}
+header h1{margin:0;font-size:25px}
+header p{margin:8px 0 0;color:#d9e7ff}
+nav{background:#17477e;padding:12px;display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+.lang{margin:15px auto;display:block;padding:10px 18px;border:0;border-radius:7px;background:#ffbd36;font-weight:bold}
+.container{max-width:950px;margin:auto;padding:15px}
+.welcome{background:white;padding:22px;border-radius:12px;text-align:center;box-shadow:0 2px 10px #0001}
+.welcome h2{color:#17477e}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:18px 0}
+.card{background:white;padding:18px 12px;border-radius:10px;text-align:center;box-shadow:0 2px 8px #0001}
+.card span{font-size:27px}
+.card h3{font-size:15px;margin:10px 0 0}
+section{background:white;padding:18px;margin:16px 0;border-radius:10px}
+section h2{color:#17477e;margin-top:0}
+.notice{background:#fff4d8;padding:12px;border-radius:7px;line-height:1.6}
+footer{background:#102b52;color:white;text-align:center;padding:18px;font-size:13px}
+button{cursor:pointer}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🚆 RRB NTPC DAILY DESK</h1>
+<p id="tagline">Your Daily Current Affairs & Exam Preparation Portal</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#current">Current Affairs</a>
+<a href="#subjects">Subjects</a>
+<a href="#quiz">MCQ Practice</a>
+</nav>
+
+<button class="lang" onclick="toggleLanguage()" id="language">
+हिंदी में पढ़ें
+</button>
+
+<main class="container">
+<div class="welcome" id="home">
+<h2 id="welcomeTitle">Welcome, RRB NTPC Aspirants!</h2>
+<p id="welcomeText">Prepare smartly for CBT-1 and CBT-2 with daily current affairs, important facts and practice questions.</p>
+</div>
+
+<div class="grid" id="subjects">
+<div class="card"><span>🇮🇳</span><h3 id="c1">National News</h3></div>
+<div class="card"><span>🚆</span><h3 id="c2">Indian Railways</h3></div>
+<div class="card"><span>🏦</span><h3 id="c3">Economy & Banking</h3></div>
+<div class="card"><span>🏆</span><h3 id="c4">Awards & Sports</h3></div>
+<div class="card"><span>🌍</span><h3 id="c5">International Affairs</h3></div>
+<div class="card"><span>🚀</span><h3 id="c6">Science & ISRO</h3></div>
+<div class="card"><span>🛡️</span><h3 id="c7">Defence</h3></div>
+<div class="card"><span>📚</span><h3 id="c8">Government Schemes</h3></div>
+</div>
+
+<section id="current">
+<h2 id="newsTitle">📰 Daily Current Affairs</h2>
+<div class="notice" id="newsText">
+<strong>Daily Update Section</strong><br>
+Your verified daily current-affairs notes will be published here in English and Hindi.
+</div>
+</section>
+
+<section id="quiz">
+<h2 id="quizTitle">📝 Daily MCQ Practice</h2>
+<p id="question">Which organisation conducts the RRB NTPC examination?</p>
+<div id="answers">
+<button onclick="check(0)">A. UPSC</button><br><br>
+<button onclick="check(1)">B. Railway Recruitment Boards</button><br><br>
+<button onclick="check(2)">C. SSC</button>
+</div>
+<p id="result"></p>
+</section>
+</main>
+
+<footer>
+<p>RRB NTPC Daily Desk | Learn • Practise • Succeed</p>
+<p>Educational preparation portal</p>
+</footer>
+
+<script>
+let hindi=false;
+function toggleLanguage(){
+ hindi=!hindi;
+ const data=hindi?{
+ tagline:"आपका दैनिक करेंट अफेयर्स और परीक्षा तैयारी पोर्टल",
+ welcomeTitle:"RRB NTPC अभ्यर्थियों का स्वागत है!",
+ welcomeText:"CBT-1 और CBT-2 की तैयारी करें दैनिक करेंट अफेयर्स और अभ्यास प्रश्नों के साथ।",
+ c1:"राष्ट्रीय समाचार",c2:"भारतीय रेलवे",c3:"अर्थव्यवस्था और बैंकिंग",
+ c4:"पुरस्कार और खेल",c5:"अंतरराष्ट्रीय मामले",c6:"विज्ञान और इसरो",
+ c7:"रक्षा",c8:"सरकारी योजनाएं",
+ newsTitle:"📰 दैनिक करेंट अफेयर्स",
+ newsText:"<strong>दैनिक अपडेट अनुभाग</strong><br>सत्यापित दैनिक करेंट अफेयर्स नोट्स यहां हिंदी और अंग्रेजी में प्रकाशित होंगे।",
+ quizTitle:"📝 दैनिक MCQ अभ्यास",
+ question:"RRB NTPC परीक्षा कौन आयोजित करता है?",
+ language:"Read in English"
+ }:{
+ tagline:"Your Daily Current Affairs & Exam Preparation Portal",
+ welcomeTitle:"Welcome, RRB NTPC Aspirants!",
+ welcomeText:"Prepare smartly for CBT-1 and CBT-2 with daily current affairs, important facts and practice questions.",
+ c1:"National News",c2:"Indian Railways",c3:"Economy & Banking",
+ c4:"Awards & Sports",c5:"International Affairs",c6:"Science & ISRO",
+ c7:"Defence",c8:"Government Schemes",
+ newsTitle:"📰 Daily Current Affairs",
+ newsText:"<strong>Daily Update Section</strong><br>Your verified daily current-affairs notes will be published here in English and Hindi.",
+ quizTitle:"📝 Daily MCQ Practice",
+ question:"Which organisation conducts the RRB NTPC examination?",
+ language:"हिंदी में पढ़ें"
+ };
+ for(let id of ["tagline","welcomeTitle","welcomeText","c1","c2","c3","c4","c5","c6","c7","c8","newsTitle","quizTitle","question"]){
+ document.getElementById(id).textContent=data[id];
+ }
+ document.getElementById("newsText").innerHTML=data.newsText;
+ document.getElementById("language").textContent=data.language;
+ document.getElementById("result").textContent="";
+}
+function check(n){
+ document.getElementById("result").textContent=
+ n===1?"Correct!":"Incorrect. Correct answer: B. Railway Recruitment Boards";
+}
+</script>
+</body>
+</html>
